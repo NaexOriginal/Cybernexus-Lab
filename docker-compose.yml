@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  cybernexus:
+    build: .
+    container_name: cybernexus-lab
+    hostname: cybernexus
+    ports:
+      - "8080:80"    # Web
+      - "2222:22"    # SSH
+    restart: unless-stopped
+    networks:
+      - lab-network
+
+networks:
+  lab-network:
+    driver: bridge
